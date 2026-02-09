@@ -1,0 +1,274 @@
+<mvc:View
+    height="100%"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    controllerName="sample.p13n.app.controller.Mountains"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns:table="sap.ui.table"
+    xmlns:sap.ui.fl="sap.ui.fl"
+    xmlns:ctl="sample.p13n.app.control"
+    xmlns:custom.data="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+>
+    <f:DynamicPage
+        id="dynamicPageId"
+        fitContent="true"
+    >
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="Mountain Filter Grid" />
+                </f:heading>
+
+                <f:actions>
+                    <!-- <Button
+                        id="p13nButton"
+                        icon="sap-icon://action-settings"
+                        type="Transparent"
+                        press=".onP13nPress"
+                    /> -->
+                    <Button
+                        id="p13nUiButton"
+                        icon="sap-icon://action-settings"
+                        type="Transparent"
+                        press=".onP13nUiPress"
+                    />
+                </f:actions>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:header>
+            <f:DynamicPageHeader pinnable="true" />
+        </f:header>
+        <f:content>
+            <!-- <ctl:P13nTable
+                    id="table"
+                    inset="false"
+                    items="{mountains>/mountains}"
+                    sap.ui.fl:flexibility="sap/m/flexibility/EngineFlex"
+                >
+                    <ctl:columns>
+                        <Column
+                            id="name"
+                            width="12em"
+                            custom.data:p13nKey="name"
+                        >
+                            <Text text="Name" />
+                        </Column>
+                        <Column
+                            id="height"
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                            custom.data:p13nKey="height"
+                        >
+                            <Text text="Height" />
+                        </Column>
+                        <Column
+                            id="prominence"
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                            custom.data:p13nKey="prominence"
+                        >
+                            <Text text="Prominence" />
+                        </Column>
+                        <Column
+                            id="range"
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                            custom.data:p13nKey="range"
+                        >
+                            <Text text="Range" />
+                        </Column>
+                        <Column
+                            id="coordinates"
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                            custom.data:p13nKey="coordinates"
+                        >
+                            <Text text="Coordinates" />
+                        </Column>
+                        <Column
+                            id="parent_mountain"
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                            custom.data:p13nKey="parent_mountain"
+                        >
+                            <Text text="Parent Mountain" />
+                        </Column>
+                        <Column
+                            id="first_ascent"
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                            custom.data:p13nKey="first_ascent"
+                        >
+                            <Text text="First Ascent" />
+                        </Column>
+                        <Column
+                            id="countries"
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                            custom.data:p13nKey="countries"
+                        >
+                            <Text text="Countries" />
+                        </Column>
+                    </ctl:columns>
+                    <ctl:items>
+                        <ColumnListItem vAlign="Middle">
+                            <cells>
+                                <ObjectIdentifier
+                                    title="{mountains>name}"
+                                    text="{mountains>range}"
+                                />
+                                <Text text="{mountains>height}" />
+                                <Text text="{mountains>prominence}" />
+                                <Text text="{mountains>range}" />
+                                <Text text="{mountains>coordinates}" />
+                                <Text text="{mountains>parent_mountain}" />
+                                <Text text="{mountains>first_ascent}" />
+                                <Text text="{mountains>countries}" />
+                            </cells>
+                        </ColumnListItem>
+                    </ctl:items>
+                </ctl:P13nTable> -->
+            <ctl:P13nUiTable
+                id="mountainsTable"
+                rows="{mountains>/mountains}"
+                columnHeaderHeight="50"
+                height="100%"
+                sap.ui.fl:flexibility="sap/m/flexibility/EngineFlex"
+            >
+                <ctl:rowMode>
+                    <rowmodes:Auto rowContentHeight="60" />
+                </ctl:rowMode>
+
+                <ctl:extension>
+                    <OverflowToolbar style="Clear">
+                        <Label
+                            text="Show:"
+                            required="true"
+                            class="sapUiTinyMarginBeginEnd"
+                        />
+
+                        <Select
+                            selectedKey="inprogress"
+                            width="200px"
+                            enabled="false"
+                        >
+                            <items>
+                                <core:Item
+                                    key="inprogress"
+                                    text="In progress and New"
+                                />
+                                <core:Item
+                                    key="all"
+                                    text="All"
+                                />
+                                <core:Item
+                                    key="completed"
+                                    text="Completed"
+                                />
+                            </items>
+                        </Select>
+
+                        <ToolbarSpacer />
+                    </OverflowToolbar>
+                </ctl:extension>
+
+                <ctl:noData>
+                    <IllustratedMessage
+                        illustrationType="sapIllus-NoSearchResults"
+                        enableVerticalResponsiveness="true"
+                    />
+                </ctl:noData>
+
+                <ctl:columns>
+                    <table:Column
+                        id="name"
+                        width="12em"
+                        custom.data:p13nKey="name"
+                    >
+                        <Label text="Name" />
+                        <table:template>
+                            <Link text="{mountains>name}" />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        id="height"
+                        custom.data:p13nKey="height"
+                    >
+                        <Label text="Height" />
+                        <table:template>
+                            <ObjectStatus
+                                text="{mountains>height}"
+                                inverted="true"
+                                state="Warning"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        id="prominence"
+                        custom.data:p13nKey="prominence"
+                    >
+                        <Label text="Prominence" />
+                        <table:template>
+                            <Text text="{mountains>prominence}" />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        id="range"
+                        custom.data:p13nKey="range"
+                    >
+                        <Label text="Range" />
+                        <table:template>
+                            <Text text="{mountains>range}" />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        id="coordinates"
+                        custom.data:p13nKey="coordinates"
+                    >
+                        <Label text="Coordinates" />
+                        <table:template>
+                            <Text text="{mountains>coordinates}" />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        id="parent_mountain"
+                        custom.data:p13nKey="parent_mountain"
+                    >
+                        <Label text="Parent Mountain" />
+                        <table:template>
+                            <Text text="{mountains>parent_mountain}" />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        id="first_ascent"
+                        custom.data:p13nKey="first_ascent"
+                    >
+                        <Label text="First Ascent" />
+                        <table:template>
+                            <Text text="{mountains>first_ascent}" />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        id="countries"
+                        custom.data:p13nKey="countries"
+                    >
+                        <Label text="Countries" />
+                        <table:template>
+                            <Text text="{mountains>countries}" />
+                        </table:template>
+                    </table:Column>
+                </ctl:columns>
+            </ctl:P13nUiTable>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>
